@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Card, Tabs, Table, Button, Modal, Input, Select, Space, message, Popconfirm } from 'antd';
-import { PlusOutlined, DeleteOutlined, KeyOutlined } from '@ant-design/icons';
-import { optionsAPI, authAPI } from '../services/api';
+import { Card, Tabs, Table, Button, Modal, Input, Select, Space, message, Popconfirm, Upload, Alert } from 'antd';
+import { PlusOutlined, DeleteOutlined, KeyOutlined, UploadOutlined, ExportOutlined } from '@ant-design/icons';
+import { optionsAPI, authAPI, backupAPI } from '../services/api';
 
 const CATEGORIES = [
   { key: 'customer_category', label: '客户类别' },
@@ -28,6 +28,54 @@ export default function SettingsPage() {
   const [resetPwdModalOpen, setResetPwdModalOpen] = useState(false);
   const [resetTargetUser, setResetTargetUser] = useState(null);
   const [resetNewPwd, setResetNewPwd] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
+  const [pendingFile, setPendingFile] = useState(null);
+
+  const doRestore = async () => {
+    if (!pendingFile) return;
+    setImporting(true);
+    try {
+      await backupAPI.import(pendingFile);
+      message.success('恢复成功，请刷新页面重新登录');
+      setRestoreConfirmOpen(false);
+      setPendingFile(null);
+      CATEGORIES.forEach(c => loadOptions(c.key));
+      loadUsers();
+    } catch (e) {
+      message.error('恢复失败：' + (e?.response?.data?.detail || e.message));
+    } finally {
+      setImporting(false);
+    }
+  };
+
+
+  const handleExportBackup = async () => {
+    setExporting(true);
+    try {
+      const blob = await backupAPI.export();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'niuba_oa_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      message.success('导出成功');
+    } catch (e) {
+      message.error('导出失败：' + (e?.response?.data?.detail || e.message));
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleImportBackup = (file) => {
+    setPendingFile(file);
+    setRestoreConfirmOpen(true);
+  };
+
 
   const loadOptions = async (cat) => {
     setLoading(prev => ({ ...prev, [cat]: true }));

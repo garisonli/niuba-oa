@@ -203,6 +203,39 @@ export default function ProblemPieceList() {
             <Button type="primary" shape="circle" size="large" icon={<PlusOutlined />} onClick={openAdd} style={{ width: 56, height: 56, boxShadow: '0 4px 12px rgba(79,70,229,0.4)' }} />
           </div>
         )}
+        <Modal
+          title={editing ? '编辑问题件' : '新增问题件'}
+          open={modalOpen}
+          onOk={handleSave}
+          onCancel={() => setModalOpen(false)}
+          okText="保存"
+          cancelText="取消"
+          width={520}
+        >
+          <Form form={form} layout="vertical" preserve={false}>
+            <Row gutter={[12, 0]}>
+              <Col span={12}>
+                <Form.Item name="record_date" label="日期" rules={[{ required: true, message: '请选择日期' }]}>
+                  <DatePicker style={{ width: '100%' }} />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item name="carrier" label="快递公司">
+                  <Select options={carrierOpts} allowClear placeholder="选择快递公司" />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Form.Item name="express_no" label="快递单号（可扫码）">
+              <BarcodeScanner value={form.getFieldValue('express_no')} onScan={(v) => form.setFieldsValue({ express_no: v })} placeholder="扫码或输入快递单号" />
+            </Form.Item>
+            <Form.Item name="problem_desc" label="问题说明">
+              <TextArea rows={3} placeholder="描述问题情况..." />
+            </Form.Item>
+            <Form.Item name="loss_amount" label="损失金额（元，精确到两位小数）">
+              <InputNumber min={0} precision={2} style={{ width: '100%' }} placeholder="如 128.50" />
+            </Form.Item>
+          </Form>
+        </Modal>
       </div>
     );
   }

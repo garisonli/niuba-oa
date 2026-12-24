@@ -182,6 +182,38 @@ export default function ExpressWeightList() {
             <Button type="primary" shape="circle" size="large" icon={<PlusOutlined />} onClick={openAdd} style={{ width: 56, height: 56, boxShadow: '0 4px 12px rgba(79,70,229,0.4)' }} />
           </div>
         )}
+        <Modal
+          title={editing ? '编辑记录' : '新增记录'}
+          open={modalOpen}
+          onOk={handleSave}
+          onCancel={() => setModalOpen(false)}
+          okText="保存"
+          cancelText="取消"
+          width={460}
+        >
+          <Row gutter={[0, 12]}>
+            <Col span={24}>
+              <div style={{ marginBottom: 4, color: '#666', fontSize: 13 }}>日期</div>
+              <DatePicker value={recordDate} onChange={(v) => setRecordDate(v)} style={{ width: '100%' }} />
+            </Col>
+            <Col span={24}>
+              <div style={{ marginBottom: 4, color: '#666', fontSize: 13 }}>快递单号（可扫码）</div>
+              <BarcodeScanner onScan={setExpressNo} value={expressNo} placeholder="扫码或输入快递单号" />
+            </Col>
+            <Col span={24}>
+              <div style={{ marginBottom: 4, color: '#666', fontSize: 13 }}>重量 (kg，保留一位小数)</div>
+              <InputNumber
+                value={weight}
+                onChange={setWeight}
+                min={0}
+                precision={1}
+                step={0.1}
+                style={{ width: '100%' }}
+                placeholder="如 1.5"
+              />
+            </Col>
+          </Row>
+        </Modal>
       </div>
     );
   }
