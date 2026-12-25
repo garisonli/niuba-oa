@@ -455,7 +455,7 @@ def update_order_status(
     
     # ── 通知联动 ──
     customer_name = order.customer.name if order.customer else "未知客户"
-    status_labels = {"pending": "待备货", "production": "生产中", "shipped": "已发货", "done": "已完成"}
+    status_labels = {"pending": "待收款", "production": "生产中", "shipped": "已发货", "done": "已完成"}
     old_label = status_labels.get(old_status, old_status)
     new_label = status_labels.get(status, status)
     

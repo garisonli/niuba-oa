@@ -1,7 +1,7 @@
 import { RightOutlined } from '@ant-design/icons';
 
 const statusColor = {
-  pending: { bg: '#fffbeb', color: '#d97706', label: '待备货' },
+  pending: { bg: '#fffbeb', color: '#d97706', label: '待收款' },
   production: { bg: '#eff6ff', color: '#2563eb', label: '生产中' },
   shipped: { bg: '#ecfdf5', color: '#059669', label: '已发货' },
   done: { bg: '#f3f4f6', color: '#6b7280', label: '已完成' },

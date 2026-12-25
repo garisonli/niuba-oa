@@ -285,7 +285,7 @@ export default function OrderDetail() {
             <Descriptions.Item label="封面张数">{order.total_quantity}</Descriptions.Item>
             <Descriptions.Item label="预计交货">{order.expected_delivery_date}</Descriptions.Item>
             <Descriptions.Item label="状态" span={isMobile ? 1 : 3}>
-              {order.status === 'pending' ? '待备货' : order.status === 'production' ? '生产中' : order.status === 'shipped' ? '已发货' : order.status === 'done' ? '已完成' : order.status}
+              {order.status === 'pending' ? '待收款' : order.status === 'production' ? '生产中' : order.status === 'shipped' ? '已发货' : order.status === 'done' ? '已完成' : order.status}
             </Descriptions.Item>
             <Descriptions.Item label="补充说明" span={isMobile ? 1 : 3}>{order.extra_notes}</Descriptions.Item>
             {order.cover_design_file && (
@@ -400,7 +400,7 @@ export default function OrderDetail() {
             <Col span={colSpan}>
               <Form.Item name="status" label="状态">
                 <Select options={[
-                  { label: '待备货', value: 'pending' },
+                  { label: '待收款', value: 'pending' },
                   { label: '生产中', value: 'production' },
                   { label: '已发货', value: 'shipped' },
                   { label: '已完成', value: 'done' },

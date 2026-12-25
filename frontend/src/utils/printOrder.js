@@ -7,7 +7,7 @@
  */
 
 const STATUS_LABEL = {
-  pending: '待备货',
+  pending: '待收款',
   production: '生产中',
   shipped: '已发货',
   done: '已完成',

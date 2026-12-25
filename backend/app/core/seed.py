@@ -189,7 +189,7 @@ OPTIONS = [
     ("cp_status", "已完成", None, None, 4),
 
     # 订单状态
-    ("order_status", "待备货", None, None, 1),
+    ("order_status", "待收款", None, None, 1),
     ("order_status", "生产中", None, None, 2),
     ("order_status", "已发货", None, None, 3),
     ("order_status", "已完成", None, None, 4),

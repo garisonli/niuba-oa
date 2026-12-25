@@ -197,7 +197,7 @@ export default function OrderList() {
           size="small"
           style={{ width: '100%' }}
           options={[
-            { label: '待备货', value: 'pending' },
+            { label: '待收款', value: 'pending' },
             { label: '生产中', value: 'production' },
             { label: '已发货', value: 'shipped' },
             { label: '已完成', value: 'done' },
@@ -238,7 +238,7 @@ export default function OrderList() {
             } catch { message.error('更新失败'); }
           }}
           options={[
-            { label: '待备货', value: 'pending' },
+            { label: '待收款', value: 'pending' },
             { label: '生产中', value: 'production' },
             { label: '已发货', value: 'shipped' },
             { label: '已完成', value: 'done' },
